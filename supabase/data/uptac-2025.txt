@@ -1,0 +1,87 @@
+# college|branch|quota|seat|closing|round|source
+iet-lucknow|AIDS|HS|OPEN|44811|7|collegedekho (UPTAC 2025 OR-CR)
+iet-lucknow|CSE|HS|OPEN|47364|7|collegedekho
+iet-lucknow|ECE|HS|OPEN|51448|7|collegedekho
+iet-lucknow|EEE|HS|OPEN|59449|7|collegedekho
+iet-lucknow|Mechanical|HS|OPEN|89000|7|collegedekho (approx)
+iet-lucknow|Civil|HS|OPEN|95000|7|collegedekho (approx)
+iet-lucknow|Chemical|HS|OPEN|99947|7|collegedekho
+iet-lucknow|AIDS|AI|OPEN|38453|7|collegedekho
+iet-lucknow|CSE|AI|OPEN|34482|7|collegedekho
+iet-lucknow|ECE|AI|OPEN|48263|7|collegedekho
+iet-lucknow|EEE|AI|OPEN|59465|7|collegedekho
+iet-lucknow|Mechanical|AI|OPEN|100306|7|collegedekho
+iet-lucknow|Civil|AI|OPEN|122002|7|collegedekho
+iet-lucknow|Chemical|AI|OPEN|122526|7|collegedekho
+knit-sultanpur|CSE|HS|OPEN|62136|4|collegedekho
+knit-sultanpur|CSE|AI|OPEN|69026|7|collegedekho
+knit-sultanpur|ECE|AI|OPEN|126395|7|collegedekho
+knit-sultanpur|EEE|AI|OPEN|134133|7|collegedekho
+knit-sultanpur|Mechanical|AI|OPEN|173967|7|collegedekho
+knit-sultanpur|Civil|AI|OPEN|238864|7|collegedekho
+kiet-ghaziabad|CSE|HS|OPEN|123924|4|collegedekho
+kiet-ghaziabad|CSE|HS|EWS|146244|4|collegedekho
+kiet-ghaziabad|CSE|HS|SC|451868|4|collegedekho
+kiet-ghaziabad|CSE|HS|ST|607194|4|collegedekho
+kiet-ghaziabad|AIDS|HS|OPEN|151485|4|collegedekho (CSE AI&ML)
+kiet-ghaziabad|IT|HS|OPEN|226285|4|collegedekho
+kiet-ghaziabad|IT|AI|OPEN|157315|7|collegedekho
+kiet-ghaziabad|ECE|HS|OPEN|326054|4|collegedekho
+kiet-ghaziabad|ECE|AI|OPEN|324530|7|collegedekho
+kiet-ghaziabad|EEE|HS|OPEN|719724|4|collegedekho
+kiet-ghaziabad|Mechanical|HS|OPEN|1326585|3|collegedekho
+biet-jhansi|CSE|HS|OPEN|71438|4|collegedekho
+biet-jhansi|CSE|HS|EWS|79497|4|collegedekho
+biet-jhansi|CSE|HS|SC|225173|4|collegedekho
+biet-jhansi|CSE|HS|ST|427568|4|collegedekho
+biet-jhansi|AIDS|HS|OPEN|90957|4|collegedekho (CSE AI&ML)
+biet-jhansi|IT|HS|OPEN|98093|4|collegedekho
+biet-jhansi|ECE|HS|OPEN|110337|4|collegedekho
+biet-jhansi|EEE|HS|OPEN|131840|4|collegedekho
+biet-jhansi|EEE|AI|OPEN|144715|7|collegedekho
+biet-jhansi|Mechanical|HS|OPEN|175824|4|collegedekho
+biet-jhansi|Mechanical|AI|OPEN|207629|7|collegedekho
+biet-jhansi|Civil|HS|OPEN|225853|4|collegedekho
+biet-jhansi|Civil|AI|OPEN|250023|7|collegedekho
+biet-jhansi|Chemical|HS|OPEN|233957|4|collegedekho
+abes-ghaziabad|CSE|HS|OPEN|431479|4|collegedekho
+abes-ghaziabad|AIDS|HS|OPEN|513490|4|collegedekho (CSE Data Science)
+abes-ghaziabad|ECE|HS|OPEN|1361976|3|collegedekho
+mmmut-gorakhpur|CSE|HS|OPEN|64820|5|careers360 (MMMUT counselling)
+mmmut-gorakhpur|IT|HS|OPEN|78966|5|careers360
+mmmut-gorakhpur|ECE|HS|OPEN|92001|5|careers360
+mmmut-gorakhpur|EEE|HS|OPEN|118436|5|careers360
+mmmut-gorakhpur|Mechanical|HS|OPEN|146811|5|careers360
+mmmut-gorakhpur|Civil|HS|OPEN|170947|5|careers360
+mmmut-gorakhpur|Chemical|HS|OPEN|172344|5|careers360
+mmmut-gorakhpur|CSE|AI|OPEN|66331|1|patrika (round 1)
+mmmut-gorakhpur|IT|AI|OPEN|74765|1|patrika (round 1)
+mmmut-gorakhpur|ECE|AI|OPEN|83366|1|patrika (round 1)
+hbtu-kanpur|CSE|HS|OPEN|38086|3|campusoption (HBTU counselling)
+hbtu-kanpur|IT|HS|OPEN|45665|3|campusoption
+hbtu-kanpur|ECE|HS|OPEN|52650|3|campusoption
+hbtu-kanpur|IT|AI|OPEN|30905|3|careers360
+hbtu-kanpur|ECE|AI|OPEN|38210|3|careers360
+hbtu-kanpur|EEE|AI|OPEN|44159|3|careers360
+hbtu-kanpur|Mechanical|AI|OPEN|44357|3|careers360
+hbtu-kanpur|Civil|AI|OPEN|55194|3|careers360
+hbtu-kanpur|Chemical|AI|OPEN|46887|3|careers360
+jss-noida|CSE|HS|OPEN|90508|4|careers360
+jss-noida|IT|HS|OPEN|148621|4|careers360
+jss-noida|AIDS|HS|OPEN|113265|4|careers360 (CSE AI&ML)
+akgec-ghaziabad|CSE|HS|OPEN|153037|4|careers360
+akgec-ghaziabad|AIDS|HS|OPEN|176840|4|careers360 (CSE AI&ML)
+akgec-ghaziabad|IT|HS|OPEN|336530|4|careers360
+akgec-ghaziabad|ECE|HS|OPEN|510062|4|careers360
+akgec-ghaziabad|EEE|HS|OPEN|1388214|4|careers360
+glbitm-greater-noida|CSE|HS|OPEN|184747|4|careers360
+glbitm-greater-noida|AIDS|HS|OPEN|219563|4|careers360 (CSE AI&ML)
+glbitm-greater-noida|ECE|HS|OPEN|587394|4|careers360
+galgotias-college|CSE|HS|OPEN|179289|4|careers360
+galgotias-college|AIDS|HS|OPEN|278356|4|careers360 (CSE AI&ML)
+galgotias-college|IT|HS|OPEN|515201|4|careers360
+galgotias-college|ECE|HS|OPEN|1217230|4|careers360
+gniot-greater-noida|CSE|HS|OPEN|1133110|4|careers360
+gniot-greater-noida|AIDS|HS|OPEN|1312632|4|careers360 (AI&ML)
+gniot-greater-noida|EEE|AI|OPEN|2101649|7|collegedunia
+gniot-greater-noida|Mechanical|AI|OPEN|2019123|7|collegedunia

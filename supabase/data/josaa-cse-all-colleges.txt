@@ -1,0 +1,55 @@
+NIT Rourkela|OS|3431
+NIT Calicut|OS|5222
+NIT Patna|OS|14996
+NIT Patna|HS|17808
+NIT Silchar|OS|12665
+NIT Silchar|HS|23366
+NIT Raipur|OS|13559
+NIT Raipur|HS|21913
+NIT Goa|OS|13640
+NIT Goa|HS|16198
+NIT Andhra Pradesh|OS|18183
+NIT Andhra Pradesh|HS|17349
+NIT Uttarakhand|OS|18491
+NIT Uttarakhand|HS|30851
+NIT Puducherry|OS|19758
+NIT Puducherry|HS|64692
+NIT Agartala|OS|22013
+NIT Agartala|HS|75417
+NIT Meghalaya|OS|24074
+NIT Meghalaya|HS|59949
+NIT Srinagar|OS|26171
+NIT Srinagar|HS|39108
+NIT Sikkim|OS|26616
+NIT Sikkim|HS|185001
+NIT Arunachal Pradesh|OS|30607
+NIT Arunachal Pradesh|HS|78084
+NIT Manipur|OS|33098
+NIT Manipur|HS|215198
+NIT Mizoram|OS|37751
+NIT Mizoram|HS|563566
+NIT Nagaland|OS|39594
+IIITDM Jabalpur|AI|14787
+IIITDM Kancheepuram|AI|19069
+IIIT Guwahati|AI|22739
+IIIT Vadodara|AI|24840
+IIIT Sri City|AI|26387
+IIIT Bhopal|AI|27095
+IIIT Tiruchirappalli|AI|28335
+IIIT Surat|AI|28707
+IIIT Nagpur|AI|29123
+IIIT Kurnool|AI|33147
+IIIT Una|AI|33468
+IIIT Ranchi|AI|38063
+IIIT Kottayam|AI|40217
+IIIT Dharwad|AI|41121
+IIIT Kalyani|AI|44154
+IIIT Agartala|AI|44304
+IIIT Bhagalpur|AI|44476
+PEC Chandigarh|AI|13234
+BIT Mesra|AI|18711
+IIIT Naya Raipur|AI|18851
+SGSITS Indore|AI|27947
+JNU Delhi|AI|31402
+IIIT Bhubaneswar|AI|33833
+SMVDU Katra|AI|69474

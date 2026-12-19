@@ -47,8 +47,8 @@ Prerequisites
 Installation
 
 1. Clone the repository:bash
-git clone https://github.com/Abhinav0919/kaunsacareer.git
-cd kaunsacareer
+git clone https://github.com/Abhinav0919/Kaunsacarrer.git
+cd Kaunsacarrer
 Use code with caution.
 2. Install dependencies:bash
 npm install

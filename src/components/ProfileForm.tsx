@@ -34,7 +34,7 @@ export function ProfileForm({ initial, next, cta = "Save" }: { initial?: P; next
         <label className="label">Home state<select name="home_state" defaultValue={initial?.home_state ?? "Uttar Pradesh"} className="input">{STATES.map((s) => <option key={s}>{s}</option>)}</select></label>
       </div>
       <Submit className="btn-sun min-h-[54px] text-[17px]">{cta}</Submit>
-      {state && !state.ok && <p className="text-sm text-[#b42318]">{state.error}</p>}
+      {state && !state.ok && <p className="text-sm text-error">{state.error}</p>}
     </form>
   );
 }

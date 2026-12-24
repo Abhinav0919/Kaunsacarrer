@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Figtree, Gabarito } from "next/font/google";
 import "./globals.css";
-import { Sidebar } from "@/components/Sidebar";
+import { Header } from "@/components/Header";
+import { ScrollMotion } from "@/components/Motion";
 import { createClient } from "@/lib/supabase/server";
 
-const display = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+const display = Gabarito({ subsets: ["latin"], variable: "--font-display" });
+const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   title: { default: "KaunsaCareer: find the college that fits your rank", template: "%s · KaunsaCareer" },
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#e8f0ff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#2563eb" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -31,10 +32,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
-        <div className="lg:flex min-h-screen">
-          <Sidebar user={account} />
-          <main className="flex-1 min-w-0 pb-20">{children}</main>
-        </div>
+        <Header user={account} />
+        <main className="min-h-screen">{children}</main>
+        <ScrollMotion />
         {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && (
           <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}`} title="Chat with us on WhatsApp" aria-label="Chat with us on WhatsApp"
             className="fixed right-4 bottom-4 z-30 grid place-items-center w-14 h-14 rounded-full bg-[#1fae6a] text-white shadow-lift hover:scale-105 transition">

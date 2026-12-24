@@ -25,7 +25,7 @@ export default async function PredictorPage(props: { searchParams: Promise<Recor
 
   return (
     <>
-      <PageHero bg="#e8f0ff" ink="#3f4b6b" crumb="College predictor" title="college predictor"
+      <PageHero bg="#e8f0ff" ink="#3f4b6b" crumb="College predictor" title="JEE Main college predictor"
         intro="Enter your rank to see the branches you can get in JoSAA (NITs, IIITs, GFTIs) or UPTAC (AKTU and Uttar Pradesh colleges), sorted by your chance."
         art={<><GaugeArt /><Floating className="a-bob -top-1 -left-2">Safe · Likely · Reach</Floating></>} />
       <PredictorClient

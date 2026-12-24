@@ -18,7 +18,7 @@ export function NewsletterForm() {
       <label htmlFor="nl-email" className="sr-only">Email</label>
       <input id="nl-email" name="email" type="email" required placeholder="Your email" className="input flex-[1_1_220px] border-0 min-h-[52px]" />
       <Submit>Get updates</Submit>
-      <p className="basis-full text-[13px] text-[#3f4b6b]">{state && !state.ok ? state.error : "No spam. Unsubscribe anytime."}</p>
+      <p className="basis-full text-[13px] text-slate">{state && !state.ok ? state.error : "No spam. Unsubscribe anytime."}</p>
     </form>
   );
 }
@@ -31,7 +31,7 @@ export function CallbackForm() {
       <label className="label">Name<input name="name" required className="input border-0" autoComplete="name" /></label>
       <label className="label">Mobile<input name="phone" type="tel" inputMode="tel" required className="input border-0" autoComplete="tel" /></label>
       <Submit className="btn-sun">Call me back</Submit>
-      {state && !state.ok && <p className="text-sm text-[#ffd9d0]">{state.error}</p>}
+      {state && !state.ok && <p className="text-sm text-errorlight">{state.error}</p>}
     </form>
   );
 }

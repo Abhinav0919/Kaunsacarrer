@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Log in or sign up" };
 
 export default function LoginPage() {
   return (
-    <div className="flex flex-wrap min-h-[calc(100vh-64px)] lg:min-h-screen">
+    <div className="flex flex-wrap min-h-[calc(100vh-68px)]">
       <div className="flex-[1_1_460px] bg-sky p-6 sm:p-14 flex flex-col gap-7 overflow-hidden">
         <div className="a-up grid gap-3 max-w-[520px]">
           <h1 className="text-[clamp(34px,4vw,52px)] font-extrabold">Your rank, your colleges, your counsellor. All in one account.</h1>

@@ -32,10 +32,11 @@ export function CollegesClient({ colleges, saved: savedIds, signedIn, initial }:
   const router = useRouter();
 
   const list = useMemo(() => {
-    const s = q.trim().toLowerCase();
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const l = colleges.filter((c) =>
       (type === "All" || c.type === type) &&
-      (!s || `${c.name} ${c.city} ${c.state} ${c.courses.join(" ")}`.toLowerCase().includes(s)) &&
+      // The short code and slug cover the names students use, such as "NIT Trichy" or "GLBIMR".
+      words.every((w) => `${c.name} ${c.short_code} ${c.slug.replaceAll("-", " ")} ${c.city} ${c.state} ${c.courses.join(" ")}`.toLowerCase().includes(w)) &&
       (course === "All courses" || c.courses.some((x) => x.includes(course))) &&
       (!onlySaved || saved.has(c.id)));
     return l.sort((a, b) => sort === "old" ? (a.established ?? 9999) - (b.established ?? 9999) : sort === "new" ? (b.established ?? 0) - (a.established ?? 0) : a.name.localeCompare(b.name));

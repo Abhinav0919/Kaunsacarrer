@@ -37,7 +37,7 @@ export default async function CommunityPage(props: { searchParams: Promise<{ g?:
     <>
       <PageHero bg="#e8f0ff" ink="#3f4b6b" crumb="Communities" title="Find your people. Ask, share, get through it together."
         intro="Groups for aspirants, droppers and college seniors. Ask a doubt and get answers from students who have been there."
-        art={<><NetworkArt /><Floating className="a-bob2 bottom-1 -right-1 !bg-sun !text-white">{joined.size} groups joined</Floating></>} />
+        art={<><NetworkArt />{joined.size > 0 && <Floating className="a-bob2 bottom-1 -right-1 !bg-sun !text-white">{joined.size} groups joined</Floating>}</>} />
 
       <section className="px-4 sm:px-8 lg:px-12 py-8 sm:py-10 pb-20">
         <div className="max-w-[1100px] mx-auto flex flex-wrap gap-7 items-start">

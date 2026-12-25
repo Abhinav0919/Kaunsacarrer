@@ -11,7 +11,8 @@ const CATS: [string, string][] = [["General", "OPEN"], ["OBC-NCL", "OBC-NCL"], [
 
 export function useRankSearch(rank: number, seat: string, extra = "") {
   const [rows, setRows] = useState<PredictRow[]>([]);
-  const [loading, setLoading] = useState(false);
+  // Starts as loading, so "no branches found" never flashes before the first answer arrives.
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
     if (!rank || rank < 1) return;
@@ -25,7 +26,7 @@ export function useRankSearch(rank: number, seat: string, extra = "") {
         setRows(j.rows);
       } catch (e) {
         if ((e as Error).name !== "AbortError") setError((e as Error).message);
-      } finally { setLoading(false); }
+      } finally { if (!ctl.signal.aborted) setLoading(false); }
     }, 250);
     return () => { clearTimeout(t); ctl.abort(); };
   }, [rank, seat, extra]);

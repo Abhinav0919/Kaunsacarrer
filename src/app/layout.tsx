@@ -3,6 +3,7 @@ import { Figtree, Gabarito } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { ScrollMotion } from "@/components/Motion";
+import { whatsappNumber } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
 const display = Gabarito({ subsets: ["latin"], variable: "--font-display" });
@@ -37,12 +38,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header user={account} />
         <main className="min-h-screen">{children}</main>
         <ScrollMotion />
-        {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && (
-          <a href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}`} title="Chat with us on WhatsApp" aria-label="Chat with us on WhatsApp"
+        <a href={`https://wa.me/${whatsappNumber()}`} title="Chat with us on WhatsApp" aria-label="Chat with us on WhatsApp"
             className="fixed right-4 bottom-4 z-30 grid place-items-center w-14 h-14 rounded-full bg-[#1fae6a] text-white shadow-lift hover:scale-105 transition">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z" /></svg>
           </a>
-        )}
       </body>
     </html>
   );

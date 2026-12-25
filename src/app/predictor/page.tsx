@@ -21,7 +21,7 @@ export default async function PredictorPage(props: { searchParams: Promise<Recor
     profile = p;
   }
   const { data: states } = await supabase.from("colleges").select("state").not("state", "is", null);
-  const stateList = Array.from(new Set((states ?? []).map((s) => s.state as string))).sort();
+  const stateList = Array.from(new Set([...(states ?? []).map((s) => s.state as string), "Ladakh"])).sort();
 
   return (
     <>

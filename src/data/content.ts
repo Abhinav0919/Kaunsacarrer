@@ -108,10 +108,10 @@ export const EXAMS: Exam[] = [
 
 export const FAQS: { topic: string; q: string; a: string }[] = [
   { topic: "Counselling", q: "When will my counsellor call me?", a: "Within 24 hours of booking, on the number you signed up with. You also get a WhatsApp message." },
-  { topic: "Payments", q: "What is your refund policy?", a: "[YOUR REFUND POLICY]" },
+  { topic: "Payments", q: "What is your refund policy?", a: "The refund terms of your plan are given to you before you pay. To ask about a refund, message us on WhatsApp or email us." },
   { topic: "Payments", q: "Which payment methods can I use?", a: "UPI, debit and credit cards and net banking, through Razorpay." },
   { topic: "Account", q: "I did not get the OTP.", a: "Wait 30 seconds and tap Resend. Check that the number is correct and has signal." },
-  { topic: "Predictor", q: "How accurate is the college predictor?", a: "It uses closing ranks from recent JoSAA rounds. Cut-offs change every year, so treat results as estimates." },
+  { topic: "Predictor", q: "How accurate is the college predictor?", a: "It uses official closing ranks from the last JoSAA and UPTAC counselling. Cut-offs change every year, so treat results as estimates." },
   { topic: "Counselling", q: "Can I change my counselling plan?", a: "Yes. Message us on WhatsApp and we will move you to the plan you need." },
   { topic: "Account", q: "How do I delete my account?", a: "Write to us from your registered number or email and we will delete your data." },
 ];

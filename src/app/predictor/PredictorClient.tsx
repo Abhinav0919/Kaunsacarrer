@@ -4,7 +4,7 @@ import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useRankSearch } from "@/components/QuickPredictor";
 import { toggleChoice } from "@/app/actions";
-import { BRANCHES, BRANCH_LABEL, COUNSELLING, type Counselling } from "@/lib/predict";
+import { BRANCHES, BRANCH_LABEL, COUNSELLING, quotaLabel, type Counselling } from "@/lib/predict";
 import { chanceColors, cx, rankLabel } from "@/lib/format";
 
 const CATS: [string, string][] = [["General", "OPEN"], ["OBC-NCL", "OBC-NCL"], ["EWS", "EWS"], ["SC", "SC"], ["ST", "ST"]];
@@ -51,7 +51,7 @@ export function PredictorClient(props: {
               ))}
             </div>
           </fieldset>
-          <label className="label" htmlFor="rk">JEE Main rank (CRL, or category rank)
+          <label className="label" htmlFor="rk">{counselling === "uptac" ? "JEE Main CRL rank (same for every category)" : "JEE Main rank (CRL, or category rank)"}
             <input id="rk" type="number" inputMode="numeric" min={1} value={rank || ""} onChange={(e) => setRank(+e.target.value)}
               className="input font-display font-extrabold text-[22px] min-h-[54px]" />
           </label>
@@ -62,7 +62,7 @@ export function PredictorClient(props: {
             <div className="flex flex-wrap gap-1.5">{([["Gender-Neutral", "Male / other"], ["Female-only", "Female"]] as const).map(([g, n]) => <button key={g} type="button" aria-pressed={gender === g} onClick={() => setGender(g)} className={cx("chip", gender === g && "chip-on")}>{n}</button>)}</div>
             {gender === "Female-only" && <p className="text-[13px] text-muted">We check both gender-neutral and female-only seats for you.</p>}
           </fieldset>
-          <label className="label" htmlFor="st">{counselling === "uptac" ? "Domicile state (UP gets Home State seats)" : "Home state"}
+          <label className="label" htmlFor="st">{counselling === "uptac" ? "Your state (class 12, or a parent’s domicile)" : "Home state"}
             <select id="st" value={state} onChange={(e) => setState(e.target.value)} className="input">
               <option value="">Choose your state</option>
               {props.states.map((s) => <option key={s}>{s}</option>)}
@@ -96,7 +96,7 @@ export function PredictorClient(props: {
               const id = `${r.collegeId}|${r.branch}`, on = saved.has(id);
               return (
                 <div key={`${r.collegeId}|${r.program}|${r.quota}`} className="a-up lift flex flex-wrap items-center gap-x-3.5 gap-y-2 p-3.5 rounded-2xl border-[1.5px] border-line bg-white">
-                  <div className="flex-[1_1_220px]"><b>{r.college}</b><p className="text-sm text-muted">{r.program} · {r.quota === "HS" ? (counselling === "uptac" ? "UP home state" : "Home state") : r.quota === "OS" ? "Other state" : "All India"} · closed at {rankLabel(r.closingRank)} ({r.year} round {r.round})</p></div>
+                  <div className="flex-[1_1_220px]"><b>{r.college}</b><p className="text-sm text-muted">{r.program} · {quotaLabel(counselling, r.quota, r.year)} · closed at {rankLabel(r.closingRank)} ({r.year} round {r.round})</p></div>
                   <span className={cx("tag", chanceColors[r.chance])}>{r.chance}</span>
                   <button type="button" onClick={() => save(r.collegeId, r.branch)} aria-pressed={on} className={cx("min-h-[40px] px-3 rounded-xl border-[1.5px] border-line text-sm font-bold", on ? "bg-[#dbeafe]" : "bg-white")}>{on ? "Saved" : "Save"}</button>
                 </div>

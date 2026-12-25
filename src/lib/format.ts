@@ -28,3 +28,8 @@ export function supportEmail() {
   const e = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim();
   return !e || /example\.com$|@kaunsacareer\.in$/.test(e) ? "kaunsacarrer@gmail.com" : e;
 }
+
+/** Digits only, with the country code, as wa.me needs it. */
+export function whatsappNumber() {
+  return process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "918595948615";
+}

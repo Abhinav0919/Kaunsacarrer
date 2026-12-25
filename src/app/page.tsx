@@ -182,7 +182,7 @@ export default async function Home() {
           </div>
           {[["Tools", [["College predictor", "/predictor"], ["Colleges", "/colleges"], ["Degrees", "/degrees"], ["Exams", "/exams"]]],
             ["Counselling", [["JoSAA", "/counselling/josaa"], ["CSAB", "/counselling/csab"], ["AKTU / UPTAC", "/counselling/aktu"], ["NEET UG", "/counselling/neet"]]],
-            ["Support", [["Help", "/help"], ["About", "/about"], ["News", "/news"], ["Jobs board", "/jobs"]]]].map(([t, links]) => (
+            ["Support", [["Help", "/help"], ["About", "/about"], ["News", "/news"], ["Jobs board", "/jobs"], ["Terms", "/terms"], ["Privacy", "/privacy"]]]].map(([t, links]) => (
             <div key={t as string} className="flex-[1_1_150px] flex flex-col gap-1.5">
               <h3 className="text-lg font-bold">{t as string}</h3>
               {(links as string[][]).map(([n, h]) => <Link key={h} href={h} className="text-haze hover:text-white">{n}</Link>)}

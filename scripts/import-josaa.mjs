@@ -10,8 +10,7 @@
 //    (UPTAC quotas must be HS for UP home state or AI for all India.)
 //
 // Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in your environment (.env.local).
-// Rows for that counselling, year and round are replaced. Sample rows (is_sample = true) are removed.
-// The predictor always uses the latest year it finds, so importing 2026 data switches it to 2026.
+// Older rows of the same counselling are replaced for every college in the file. Sample rows (is_sample = true) are removed.
 
 import fs from "node:fs";
 import { createClient } from "@supabase/supabase-js";
@@ -129,7 +128,8 @@ for (const r of data) {
 }
 
 await supabase.from("cutoffs").delete().eq("is_sample", true);
-await supabase.from("cutoffs").delete().eq("counselling", counselling).eq("year", year).eq("round", round);
+// The site keeps one year per college, so these rows replace whatever each imported college had.
+await supabase.from("cutoffs").delete().eq("counselling", counselling).in("college_id", [...new Set(rows.map((r) => r.college_id))]);
 for (let i = 0; i < rows.length; i += 500) {
   const { error } = await supabase.from("cutoffs").insert(rows.slice(i, i + 500));
   if (error) { console.error(error); process.exit(1); }

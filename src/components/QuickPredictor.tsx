@@ -92,7 +92,7 @@ export function QuickPredictor({ onTop }: { onTop?: (label: string, total: numbe
         {error && <p className="text-sm text-error">{error}</p>}
         <div className="grid gap-2 grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))]">
           {best.map((r) => (
-            <div key={r.collegeId + r.branch + r.quota} className="a-pop grid gap-1.5 p-3 rounded-2xl bg-soft">
+            <div key={`${r.collegeId}|${r.program}|${r.quota}`} className="a-pop grid gap-1.5 p-3 rounded-2xl bg-soft">
               <span className="font-semibold text-[15px]">{r.college}, {r.branch}</span>
               <span className={cx("tag justify-self-start", chanceColors[r.chance])}>{r.chance}</span>
             </div>

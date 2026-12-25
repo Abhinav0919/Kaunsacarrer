@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -58,7 +59,7 @@ export function LoginFlow() {
             </span>
           </label>
           <button type="submit" disabled={busy} className="btn-dark min-h-[54px] text-[17px] disabled:opacity-60">{busy ? "Sending…" : "Send code"}</button>
-          <p className="text-[13px] text-muted">By continuing you agree to our Terms and Privacy policy.</p>
+          <p className="text-[13px] text-muted">By continuing you agree to our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy policy</Link>.</p>
         </form>
       )}
 

@@ -8,6 +8,7 @@ import { BRANCHES, BRANCH_LABEL, COUNSELLING, quotaLabel, type Counselling } fro
 import { chanceColors, cx, rankLabel } from "@/lib/format";
 
 const CATS: [string, string][] = [["General", "OPEN"], ["OBC-NCL", "OBC-NCL"], ["EWS", "EWS"], ["SC", "SC"], ["ST", "ST"]];
+const PAGE = 40;
 const FILTERS = ["All", "Safe", "Likely", "Reach"] as const;
 
 export function PredictorClient(props: {
@@ -20,6 +21,7 @@ export function PredictorClient(props: {
   const [state, setState] = useState(props.initialState);
   const [branches, setBranches] = useState<string[]>([...BRANCHES]);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const [shown, setShown] = useState(PAGE);
   const [saved, setSaved] = useState(new Set(props.saved));
   const [, start] = useTransition();
   const router = useRouter();
@@ -85,14 +87,14 @@ export function PredictorClient(props: {
           </div>
           <div className="flex flex-wrap justify-between items-center gap-2.5">
             <div className="flex flex-wrap gap-1.5" role="tablist">
-              {FILTERS.map((f) => <button key={f} role="tab" aria-selected={filter === f} type="button" onClick={() => setFilter(f)} className={cx("min-h-[40px] px-3.5 rounded-xl text-sm font-bold", filter === f ? "bg-ink text-white" : "bg-soft")}>{f}</button>)}
+              {FILTERS.map((f) => <button key={f} role="tab" aria-selected={filter === f} type="button" onClick={() => { setFilter(f); setShown(PAGE); }} className={cx("min-h-[40px] px-3.5 rounded-xl text-sm font-bold", filter === f ? "bg-ink text-white" : "bg-soft")}>{f}</button>)}
             </div>
             <p className="text-sm text-muted">{visible.length} results at rank {rankLabel(rank || 0)} · {saved.size} saved</p>
           </div>
           {error && <p className="p-4 rounded-2xl bg-[#ffe0da]">{error}</p>}
           {rows[0]?.isSample && <p className="p-3 rounded-2xl bg-butter text-sm">These are sample cut-offs. Import official JoSAA data before launch.</p>}
           <div className="grid gap-2">
-            {visible.slice(0, 60).map((r) => {
+            {visible.slice(0, shown).map((r) => {
               const id = `${r.collegeId}|${r.branch}`, on = saved.has(id);
               return (
                 <div key={`${r.collegeId}|${r.program}|${r.quota}`} className="a-up lift flex flex-wrap items-center gap-x-3.5 gap-y-2 p-3.5 rounded-2xl border-[1.5px] border-line bg-white">
@@ -102,6 +104,11 @@ export function PredictorClient(props: {
                 </div>
               );
             })}
+            {visible.length > shown && (
+              <button type="button" onClick={() => setShown(shown + PAGE)} className="btn-ghost justify-self-center mt-1">
+                Show {Math.min(PAGE, visible.length - shown)} more of {visible.length - shown}
+              </button>
+            )}
             {!loading && rows.length > 0 && visible.length === 0 && <p className="p-4 rounded-2xl bg-sky-tint">Nothing in this view. Try another filter.</p>}
             {!loading && rows.length === 0 && !error && <p className="p-4 rounded-2xl bg-sky-tint">No branches found for this rank in our data. Try more branches{counselling === "josaa" ? ", or switch to UPTAC for Uttar Pradesh colleges" : ""}.</p>}
           </div>

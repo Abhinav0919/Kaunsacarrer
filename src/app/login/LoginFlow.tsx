@@ -3,13 +3,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { cx } from "@/lib/format";
+import { safeNext } from "@/lib/safe-next";
 import { ProfileForm } from "@/components/ProfileForm";
 
 
 export function LoginFlow() {
   const supabase = createClient();
   const router = useRouter();
-  const next = useSearchParams().get("next") || "/dashboard";
+  const next = safeNext(useSearchParams().get("next"));
   const [step, setStep] = useState(1);
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
@@ -27,7 +28,7 @@ export function LoginFlow() {
     setBusy(true);
     const { error } = await supabase.auth.signInWithOtp({ phone: e164 });
     setBusy(false);
-    if (error) { setError(`Could not send the code. ${error.message}`); return; }
+    if (error) { setError(error.status === 429 ? "Too many codes requested. Wait a few minutes and try again." : "Could not send the code. Check the number and try again."); return; }
     setStep(2); setWait(30);
   }
 

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
+import { withinLimit } from "@/lib/limits";
 import { createOrder, totalWithGst } from "@/lib/razorpay";
 
 export async function POST(req: NextRequest) {
@@ -7,11 +8,13 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please log in first." }, { status: 401 });
 
+  if (!(await withinLimit("order", user.id, 10, 3600))) return NextResponse.json({ error: "Too many tries. Please wait an hour or message us." }, { status: 429 });
+
   const body = await req.json().catch(() => null) as { planId?: string; details?: Record<string, string> } | null;
   if (!body?.planId) return NextResponse.json({ error: "Choose a plan." }, { status: 400 });
 
   // Price always comes from the database, never from the browser.
-  const { data: plan } = await supabase.from("counselling_plans").select("id, name, price_paise, gst_percent, active").eq("id", body.planId).single();
+  const { data: plan } = await supabase.from("counselling_plans").select("id, name, price_paise, gst_percent, active").eq("id", String(body.planId)).single();
   if (!plan?.active) return NextResponse.json({ error: "This plan is not available." }, { status: 404 });
   if (!plan.price_paise) return NextResponse.json({ error: "Booking opens soon for this plan." }, { status: 409 });
 

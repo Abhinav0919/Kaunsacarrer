@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { predict, SEAT_TYPES, type Counselling } from "@/lib/predict";
+import { BRANCHES, predict, SEAT_TYPES, type Counselling } from "@/lib/predict";
 
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Unknown category" }, { status: 400 });
   }
   const gender = sp.get("gender") === "Female-only" ? "Female-only" : "Gender-Neutral";
-  const branches = sp.get("branches")?.split(",").filter(Boolean);
+  const branches = sp.get("branches")?.split(",").filter((b) => (BRANCHES as readonly string[]).includes(b));
   const homeState = sp.get("state") ?? undefined;
   const counselling: Counselling = sp.get("c") === "uptac" ? "uptac" : "josaa";
 

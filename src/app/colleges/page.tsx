@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, Floating } from "@/components/PageHero";
 import { BuildingsArt } from "@/components/art";
 import { CollegesClient, type College } from "./CollegesClient";
+import { getColleges } from "@/lib/public-data";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Explore colleges" };
@@ -10,13 +11,12 @@ export default async function CollegesPage(props: { searchParams: Promise<Record
   const searchParams = await props.searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const { data } = await supabase.from("colleges").select("id, slug, short_code, name, type, city, state, established, admission, known_for, courses, fees, exams, placement, trending").order("name");
+  const colleges = (await getColleges()) as College[];
   let saved: number[] = [];
   if (user) {
     const { data: c } = await supabase.from("choices").select("college_id").eq("user_id", user.id).eq("branch", "");
     saved = (c ?? []).map((x) => x.college_id);
   }
-  const colleges = (data ?? []) as College[];
   return (
     <>
       <PageHero bg="#e8f0ff" ink="#3f4b6b" crumb="Colleges" title="Explore colleges and what they offer" padBottom

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toggleChoice } from "@/app/actions";
@@ -14,6 +15,7 @@ const TYPES: Record<string, [string, string]> = {
   IIT: ["#2b59ff", "#dbe8ff"], NIT: ["#178a57", "#d4f5e3"], IIIT: ["#ff6b4a", "#ffe6cc"], GFTI: ["#00897b", "#e3f6f4"], Medical: ["#e0452b", "#ffe0da"],
   Design: ["#b7337a", "#fbe0ee"], Law: ["#6a4fd8", "#ebe7ff"], Management: ["#1d4ed8", "#dbeafe"], State: ["#0a0a0a", "#e6eaf3"], Private: ["#2563eb", "#e8f0ff"],
 };
+const PAGE = 24;
 const COURSES = ["All courses", "B.Tech", "MBA", "PGDM", "MBBS", "B.Des", "BA LLB", "BBA", "B.Arch", "B.Sc Nursing"];
 const TYPE_LABEL: Record<string, string> = { State: "State govt", Private: "Private", Management: "MBA / PGDM" };
 
@@ -27,6 +29,7 @@ export function CollegesClient({ colleges, saved: savedIds, signedIn, initial }:
   const [onlySaved, setOnlySaved] = useState(false);
   const [saved, setSaved] = useState(new Set(savedIds));
   const [cmp, setCmp] = useState<number[]>([]);
+  const [shown, setShown] = useState(PAGE);
   const [table, setTable] = useState(false);
   const [, start] = useTransition();
   const router = useRouter();
@@ -88,7 +91,7 @@ export function CollegesClient({ colleges, saved: savedIds, signedIn, initial }:
             <button type="button" aria-pressed={onlySaved} onClick={() => setOnlySaved(!onlySaved)} className={cx("min-h-[40px] px-3.5 rounded-xl border-[1.5px] border-line text-sm font-bold", onlySaved ? "bg-[#ffe0da]" : "bg-white")}>♥ Saved only ({saved.size})</button>
           </div>
           <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))]">
-            {list.map((c) => {
+            {list.slice(0, shown).map((c) => {
               const [col, tint] = TYPES[c.type] ?? TYPES.State;
               const sv = saved.has(c.id), ic = cmp.includes(c.id), full = cmp.length >= 3 && !ic;
               return (
@@ -114,9 +117,9 @@ export function CollegesClient({ colleges, saved: savedIds, signedIn, initial }:
                     )}
                     <div className="flex gap-2 mt-auto">
                       {c.type === "Management" || (!c.courses.some((x) => x.startsWith("B.Tech"))) ? (
-                        <a href="/help" className="btn-dark flex-1 text-[15px] min-h-[44px]">Ask a counsellor</a>
+                        <Link href="/help" className="btn-dark flex-1 text-[15px] min-h-[44px]">Ask a counsellor</Link>
                       ) : (
-                        <a href={c.admission?.includes("UPTAC") ? "/predictor?c=uptac" : "/predictor"} className="btn-dark flex-1 text-[15px] min-h-[44px]">Check my chances</a>
+                        <Link href={c.admission?.includes("UPTAC") ? "/predictor?c=uptac" : "/predictor"} className="btn-dark flex-1 text-[15px] min-h-[44px]">Check my chances</Link>
                       )}
                       <button type="button" onClick={() => compare(c.id)} aria-pressed={ic} disabled={full} className={cx("flex-1 min-h-[44px] rounded-xl border-2 font-bold text-[15px]", ic ? "bg-[#dbeafe] border-[#2563eb]" : "bg-white border-line", full && "opacity-50")}>
                         {ic ? "✓ Comparing" : full ? "Compare full" : "+ Compare"}
@@ -127,6 +130,9 @@ export function CollegesClient({ colleges, saved: savedIds, signedIn, initial }:
               );
             })}
           </div>
+          {list.length > shown && (
+            <div className="mt-6 text-center"><button type="button" onClick={() => setShown(shown + PAGE)} className="btn-ghost">Show {Math.min(PAGE, list.length - shown)} more of {list.length - shown}</button></div>
+          )}
           {list.length === 0 && (
             <div className="text-center py-12 px-4 rounded-[22px] bg-soft grid gap-2 justify-items-center">
               <h3 className="text-xl">No colleges match</h3><p className="text-muted">Try another word, type or course.</p>

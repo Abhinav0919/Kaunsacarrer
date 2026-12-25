@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { NewsletterForm } from "@/components/forms";
-import { createClient } from "@/lib/supabase/server";
+import { getArticles } from "@/lib/public-data";
 import { cx } from "@/lib/format";
 
 export const metadata: Metadata = { title: "News and updates" };
@@ -14,10 +14,8 @@ const TAGS: Record<string, [string, string]> = {
 export default async function NewsPage(props: { searchParams: Promise<{ tag?: string }> }) {
   const searchParams = await props.searchParams;
   const tag = searchParams.tag ?? "All";
-  let q = (await createClient()).from("articles").select("slug, tag, title, summary, body, read_mins, published_at").eq("published", true).order("published_at", { ascending: false });
-  if (tag !== "All") q = q.eq("tag", tag);
-  const { data: articles } = await q;
-  const [feat, ...rest] = articles ?? [];
+  const articles = (await getArticles()).filter((a) => tag === "All" || a.tag === tag);
+  const [feat, ...rest] = articles;
 
   return (
     <>

@@ -5,19 +5,14 @@ import { LectureHall } from "@/components/LectureHall";
 import { Journey } from "@/components/Journey";
 import { CountUp } from "@/components/Motion";
 import { NewsletterForm } from "@/components/forms";
-import { createClient } from "@/lib/supabase/server";
+import { getArticles, getColleges, getJobs, getPlans } from "@/lib/public-data";
 import { inr } from "@/lib/format";
 
 const EXAMS_STRIP = ["JoSAA", "CSAB", "AKTU / UPTAC", "NEET UG", "JEE Advanced", "CUET", "UCEED", "CLAT"];
 
 export default async function Home() {
-  const supabase = await createClient();
-  const [{ data: plans }, { data: colleges }, { data: jobs }, { data: articles }] = await Promise.all([
-    supabase.from("counselling_plans").select("id, name, description, price_paise").order("sort"),
-    supabase.from("colleges").select("type, short_code, name, city, admission, slug, fees, exams, courses, trending"),
-    supabase.from("jobs").select("id, title, company, location, type").order("created_at", { ascending: false }).limit(3),
-    supabase.from("articles").select("slug, title").eq("published", true).order("published_at", { ascending: false }).limit(1),
-  ]);
+  const [plans, colleges, allJobs, articles] = await Promise.all([getPlans(), getColleges(), getJobs(), getArticles()]);
+  const jobs = allJobs.filter((j) => j.active).slice(0, 3);
   const count = (t: string) => colleges?.filter((c) => c.type === t).length ?? 0;
   const trending = (colleges ?? []).filter((c) => c.trending && (c.courses as string[]).some((x) => x === "MBA" || x === "PGDM"))
     .sort((a, b) => (a.slug.startsWith("gims") ? -1 : b.slug.startsWith("gims") ? 1 : a.slug.startsWith("gniot") ? -1 : b.slug.startsWith("gniot") ? 1 : a.name.localeCompare(b.name)));

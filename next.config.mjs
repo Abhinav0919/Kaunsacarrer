@@ -16,6 +16,8 @@ const nextConfig = {
     }];
   },
   experimental: {
+    // Going back to a page seen in the last minute is instant. Saving or posting clears this.
+    staleTimes: { dynamic: 60 },
     serverActions: { bodySizeLimit: "1mb" },
   },
 };

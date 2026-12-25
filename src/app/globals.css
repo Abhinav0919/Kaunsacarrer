@@ -273,3 +273,8 @@ html:has(.side-menu[open]) { overflow: clip; }
   .journey-screen { position: static; }
   .journey-scene { overflow-x: auto; }
 }
+
+/* Thin line under the top bar while the next page loads. */
+.load-bar { height: 4px; background: #0a0a0a; transform-origin: left; animation: load-bar 1.6s cubic-bezier(.1,.7,.3,1) both; }
+@keyframes load-bar { from { transform: scaleX(.05); } to { transform: scaleX(.9); } }
+@media (prefers-reduced-motion: reduce) { .load-bar { animation: none; } }

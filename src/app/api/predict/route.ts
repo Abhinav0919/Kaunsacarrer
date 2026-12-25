@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { publicClient } from "@/lib/public-data";
 import { BRANCHES, predict, SEAT_TYPES, type Counselling } from "@/lib/predict";
 
 export async function GET(req: NextRequest) {
@@ -18,8 +18,8 @@ export async function GET(req: NextRequest) {
   const counselling: Counselling = sp.get("c") === "uptac" ? "uptac" : "josaa";
 
   try {
-    const rows = await predict(await createClient(), { counselling, rank, seatType, gender, homeState, branches });
-    return NextResponse.json({ rows }, { headers: { "Cache-Control": "public, max-age=300" } });
+    const rows = await predict(publicClient(), { counselling, rank, seatType, gender, homeState, branches });
+    return NextResponse.json({ rows }, { headers: { "Cache-Control": "public, max-age=300, s-maxage=3600" } });
   } catch {
     return NextResponse.json({ error: "Could not load cut-offs" }, { status: 500 });
   }

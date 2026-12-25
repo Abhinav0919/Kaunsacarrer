@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, Floating } from "@/components/PageHero";
 import { BriefcaseArt } from "@/components/art";
+import { getJobs } from "@/lib/public-data";
 import { createClient } from "@/lib/supabase/server";
 import { applyJob } from "@/app/actions";
 import { cx } from "@/lib/format";
@@ -17,11 +18,8 @@ export default async function JobsPage(props: { searchParams: Promise<{ q?: stri
   const type = searchParams.type ?? "All";
   const remote = searchParams.remote === "1";
 
-  let query = supabase.from("jobs").select("*").order("created_at", { ascending: false });
-  if (type !== "All") query = query.eq("type", type);
-  if (remote) query = query.eq("remote", true);
-  if (q) query = query.or(`title.ilike.%${q.replace(/[%,()]/g, "")}%,company.ilike.%${q.replace(/[%,()]/g, "")}%`);
-  const { data: jobs } = await query;
+  const word = q.toLowerCase();
+  const jobs = (await getJobs()).filter((j) => (type === "All" || j.type === type) && (!remote || j.remote) && `${j.title} ${j.company}`.toLowerCase().includes(word));
   const { data: apps } = user ? await supabase.from("job_applications").select("job_id").eq("user_id", user.id) : { data: [] };
   const applied = new Set((apps ?? []).map((a) => a.job_id));
   const cur = jobs?.find((j) => String(j.id) === searchParams.job) ?? jobs?.[0];

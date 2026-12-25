@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageHero, Floating } from "@/components/PageHero";
 import { NetworkArt } from "@/components/art";
 import { PostBox } from "./PostBox";
+import { getCommunities } from "@/lib/public-data";
 import { createClient } from "@/lib/supabase/server";
 import { toggleMembership, toggleVote } from "@/app/actions";
 import { cx, timeAgo } from "@/lib/format";
@@ -15,7 +16,7 @@ export default async function CommunityPage(props: { searchParams: Promise<{ g?:
   const searchParams = await props.searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  const { data: all } = await supabase.from("communities").select("*").order("id");
+  const all = await getCommunities();
   const { data: mine } = user ? await supabase.from("community_members").select("community_id").eq("user_id", user.id) : { data: [] };
   const joined = new Set((mine ?? []).map((m) => m.community_id));
 

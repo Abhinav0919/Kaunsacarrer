@@ -1,5 +1,6 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { PUBLIC_TAG } from "@/lib/public-data";
 import { requireStaff } from "@/lib/staff";
 
 type Result = { ok: true; msg?: string } | { ok: false; error: string };
@@ -49,6 +50,7 @@ export async function savePlan(_: unknown, form: FormData): Promise<Result> {
   if (price !== null && (!Number.isFinite(price) || price < 100 || price > 10_000_000)) return { ok: false, error: "Enter a price between ₹1 and ₹1,00,000, or leave it empty." };
   if (!Number.isFinite(gst) || gst < 0 || gst > 28) return { ok: false, error: "GST must be between 0 and 28%." };
   const { error } = await db.from("counselling_plans").update({ price_paise: price, gst_percent: gst, active: form.get("active") === "on" }).eq("id", id);
+  updateTag(PUBLIC_TAG);
   revalidatePath("/counselling/" + id);
   revalidatePath("/");
   return error ? { ok: false, error: "Could not save." } : done("Saved");
@@ -68,6 +70,7 @@ export async function createJob(_: unknown, form: FormData): Promise<Result> {
     pay: String(form.get("pay") || "").trim() || null, duration: String(form.get("duration") || "").trim() || null,
     tasks: lines(form.get("tasks")), skills: String(form.get("skills") || "").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 10),
   });
+  updateTag(PUBLIC_TAG);
   revalidatePath("/jobs");
   return error ? { ok: false, error: "Could not add the job." } : done("Job posted");
 }
@@ -75,6 +78,7 @@ export async function createJob(_: unknown, form: FormData): Promise<Result> {
 export async function toggleJob(id: number, active: boolean) {
   const { db } = await requireStaff(true);
   await db.from("jobs").update({ active: !active }).eq("id", id);
+  updateTag(PUBLIC_TAG);
   revalidatePath("/admin"); revalidatePath("/jobs");
 }
 
@@ -96,6 +100,7 @@ export async function createArticle(_: unknown, form: FormData): Promise<Result>
     slug, title, summary, tag: String(form.get("tag") || "JoSAA"), body: String(form.get("body") || ""),
     read_mins: Math.max(1, Math.min(30, Number(form.get("read_mins")) || 4)), published: form.get("published") === "on",
   });
+  updateTag(PUBLIC_TAG);
   revalidatePath("/news"); revalidatePath("/");
   return error ? { ok: false, error: "Could not save the article." } : done("Article saved");
 }
@@ -103,6 +108,7 @@ export async function createArticle(_: unknown, form: FormData): Promise<Result>
 export async function togglePublished(id: number, published: boolean) {
   const { db } = await requireStaff(true);
   await db.from("articles").update({ published: !published, published_at: new Date().toISOString() }).eq("id", id);
+  updateTag(PUBLIC_TAG);
   revalidatePath("/admin"); revalidatePath("/news"); revalidatePath("/");
 }
 

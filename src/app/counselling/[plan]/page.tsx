@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero, Floating } from "@/components/PageHero";
 import { Checkout } from "./Checkout";
+import { getPlans } from "@/lib/public-data";
 import { createClient } from "@/lib/supabase/server";
 import { inr, cx } from "@/lib/format";
 import { totalWithGst } from "@/lib/razorpay";
@@ -15,7 +16,7 @@ export async function generateMetadata(props: { params: Promise<{ plan: string }
 export default async function CounsellingPage(props: { params: Promise<{ plan: string }> }) {
   const params = await props.params;
   const supabase = await createClient();
-  const { data: plans } = await supabase.from("counselling_plans").select("*").order("sort");
+  const plans = await getPlans();
   const plan = plans?.find((p) => p.id === params.plan);
   if (!plan) notFound();
   const { data: { user } } = await supabase.auth.getUser();

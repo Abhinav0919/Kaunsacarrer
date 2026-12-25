@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, Floating } from "@/components/PageHero";
 import { GaugeArt } from "@/components/art";
 import { PredictorClient } from "./PredictorClient";
+import { getColleges } from "@/lib/public-data";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "JEE Main college predictor: JoSAA and UPTAC" };
@@ -20,8 +21,8 @@ export default async function PredictorPage(props: { searchParams: Promise<Recor
     saved = (c ?? []).map((x) => `${x.college_id}|${x.branch}`);
     profile = p;
   }
-  const { data: states } = await supabase.from("colleges").select("state").not("state", "is", null);
-  const stateList = Array.from(new Set([...(states ?? []).map((s) => s.state as string), "Ladakh"])).sort();
+  const states = (await getColleges()).filter((c) => c.state);
+  const stateList = Array.from(new Set([...states.map((s) => s.state as string), "Ladakh"])).sort();
 
   return (
     <>

@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getArticles } from "@/lib/public-data";
 
 export default async function Article(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const { data: a } = await (await createClient()).from("articles").select("*").eq("slug", params.slug).eq("published", true).single();
+  const a = (await getArticles()).find((x) => x.slug === params.slug);
   if (!a) notFound();
   return (
     <article className="px-4 sm:px-8 py-10 sm:py-14 max-w-[720px] mx-auto grid gap-4">

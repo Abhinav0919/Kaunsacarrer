@@ -1,13 +1,4 @@
-import crypto from "crypto";
-import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/server";
-
-/** A short fingerprint of the visitor's IP address, so the address itself is never stored. */
-export async function visitorId() {
-  const h = await headers();
-  const ip = h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
-  return crypto.createHash("sha256").update(ip).digest("hex").slice(0, 24);
-}
 
 /**
  * False once `who` has done `action` more than `max` times in `seconds`. Counts live in the database

@@ -1,8 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createAdminClient, createClient } from "@/lib/supabase/server";
-import { visitorId, withinLimit } from "@/lib/limits";
+import { createClient } from "@/lib/supabase/server";
 
 type Result = { ok: true } | { ok: false; error: string };
 
@@ -14,15 +13,13 @@ async function requireUser(next = "/") {
 }
 
 // ---------- Public forms ----------
-/** Forms are saved with the server key. Without it (a local copy, say) they fall back to the visitor's own access. */
-const formsClient = async () => process.env.SUPABASE_SERVICE_ROLE_KEY ? createAdminClient() : createClient();
-
 export async function subscribeNewsletter(_: unknown, form: FormData): Promise<Result> {
   const email = String(form.get("email") || "").trim().toLowerCase();
   if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: "Enter a valid email." };
-  if (!(await withinLimit("newsletter", await visitorId(), 5, 3600))) return { ok: false, error: "Too many tries. Please try again in an hour." };
-  const { error } = await (await formsClient()).from("newsletter").insert({ email });
-  if (error && !error.message.includes("duplicate")) return { ok: false, error: "Could not subscribe. Try again." };
+  // Checks and limits run in the database (migration 0006), because this form is open to everyone.
+  const { data, error } = await (await createClient()).rpc("subscribe_newsletter", { p_email: email });
+  if (data === "limited") return { ok: false, error: "Too many sign-ups right now. Try again in an hour." };
+  if (error || data !== "ok") return { ok: false, error: "Could not subscribe. Try again." };
   return { ok: true };
 }
 
@@ -30,9 +27,9 @@ export async function requestCallback(_: unknown, form: FormData): Promise<Resul
   const name = String(form.get("name") || "").trim().slice(0, 80);
   const phone = String(form.get("phone") || "").replace(/\D/g, "");
   if (name.length < 2 || phone.length < 10) return { ok: false, error: "Enter your name and a 10-digit mobile number." };
-  if (!(await withinLimit("callback", await visitorId(), 5, 3600))) return { ok: false, error: "You have already asked a few times. We'll call you soon." };
-  const { error } = await (await formsClient()).from("callback_requests").insert({ name, phone: phone.slice(-10), topic: String(form.get("topic") || "").slice(0, 80) || null });
-  if (error) return { ok: false, error: "Could not send. Try WhatsApp instead." };
+  const { data, error } = await (await createClient()).rpc("submit_callback", { p_name: name, p_phone: phone.slice(-10), p_topic: String(form.get("topic") || "") });
+  if (data === "limited") return { ok: false, error: "We already have your request. We'll call you soon." };
+  if (error || data !== "ok") return { ok: false, error: "Could not send. Email us instead." };
   return { ok: true };
 }
 

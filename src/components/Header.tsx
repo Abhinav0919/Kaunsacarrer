@@ -17,6 +17,7 @@ const TOP_LINKS = [
 
 const CLOSE_MS = 220;
 
+/** `prefetch` loads the main pages in full once their links are on screen, so a tap opens them at once. */
 /** Blue bar on top of every page: three-line button (opens the side menu), logo, main links and login. */
 export function Header({ user }: { user: User }) {
   const path = usePathname();
@@ -52,7 +53,7 @@ export function Header({ user }: { user: User }) {
           <Logo onBlue />
           <nav aria-label="Main" className="ml-auto hidden items-center gap-4 md:flex lg:gap-7">
             {TOP_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} aria-current={path.startsWith(l.match) ? "page" : undefined} className="top-link on-blue">{l.n}</Link>
+              <Link key={l.href} href={l.href} prefetch aria-current={path.startsWith(l.match) ? "page" : undefined} className="top-link on-blue">{l.n}</Link>
             ))}
           </nav>
           {user ? (
@@ -82,7 +83,7 @@ export function Header({ user }: { user: User }) {
               {group.items.map((it) => {
                 const on = it.href === "/" ? path === "/" : path.startsWith(it.href);
                 return (
-                  <Link key={it.href} href={it.href} onClick={closeMenu} aria-current={on ? "page" : undefined}
+                  <Link key={it.href} href={it.href} prefetch onClick={closeMenu} aria-current={on ? "page" : undefined}
                     className={cx("group flex min-h-[46px] items-center gap-3 rounded-xl px-2.5 py-1 hover:bg-soft", on && "bg-sky")}>
                     <span className="grid h-8 w-8 flex-none place-items-center rounded-[10px] font-display text-[13px] font-extrabold text-white" style={{ background: it.c }}>{it.k}</span>
                     <span><b className="block text-[15px]">{it.n}</b><span className="text-[13px] text-muted">{it.d}</span></span>

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Gabarito } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import { Header } from "@/components/Header";
+import { NavProgress } from "@/components/NavProgress";
 import { ScrollMotion } from "@/components/Motion";
 import { whatsappNumber } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
@@ -35,6 +37,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <Suspense><NavProgress /></Suspense>
         <Header user={account} />
         <main className="min-h-screen">{children}</main>
         <ScrollMotion />

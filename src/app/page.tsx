@@ -52,7 +52,7 @@ export default async function Home() {
             <div className="msg msg-1 absolute top-4 right-2 max-w-[220px] rounded-[16px_16px_4px_16px] bg-white px-3.5 py-2.5 text-sm shadow-lift">Should I freeze or float after round 2?</div>
             <div className="msg-typing absolute bottom-[22%] left-2 flex gap-1.5 rounded-[16px_16px_16px_4px] bg-ink px-4 py-4" aria-hidden="true"><i /><i /><i /></div>
             <div className="msg msg-2 absolute bottom-[22%] left-2 max-w-[240px] rounded-[16px_16px_16px_4px] bg-ink text-white px-3.5 py-2.5 text-sm shadow-lift">Float. A better branch is likely to open next round.</div>
-            <p className="text-[13px] text-muted mt-2">Sample conversation.</p>
+            <p className="text-[13px] text-muted mt-2">Example conversation.</p>
           </div>
           <div className="flex-[1_1_460px] flex flex-col gap-5">
             <h2 data-anim="wipe" className="text-[clamp(30px,3.6vw,46px)] font-extrabold">A counsellor with you, from choice list to reporting day</h2>
@@ -151,8 +151,8 @@ export default async function Home() {
       </section>
 
       <section className="px-4 sm:px-10 py-14 sm:py-24">
-        <div className="max-w-[1240px] mx-auto grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <div>
+        <div className={`max-w-[1240px] mx-auto grid gap-14 ${jobs?.length ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : ""}`}>
+          {!!jobs?.length && <div>
             <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
               <h2 data-anim="wipe" className="text-[clamp(26px,3vw,38px)] font-extrabold">Latest jobs and internships</h2>
               <Link href="/jobs" className="font-bold underline underline-offset-4">Browse all jobs</Link>
@@ -165,7 +165,7 @@ export default async function Home() {
                 </Link>
               ))}
             </div>
-          </div>
+          </div>}
           <div className="rounded-[28px] bg-sky p-7 sm:p-9 grid gap-4 content-center">
             <h2 data-anim="wipe" className="text-[clamp(26px,3vw,38px)] font-extrabold">Round dates and cut-offs by email</h2>
             <p className="text-[17px] text-slate">We write when a counselling round, cut-off or date changes.</p>

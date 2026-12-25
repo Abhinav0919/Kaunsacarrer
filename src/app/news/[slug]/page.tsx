@@ -11,8 +11,8 @@ export default async function Article(props: { params: Promise<{ slug: string }>
       <p className="text-sm text-muted"><Link href="/news">News</Link> › {a.tag}</p>
       <h1 className="text-[clamp(30px,4vw,46px)] font-extrabold">{a.title}</h1>
       <p className="text-lg text-muted">{a.summary}</p>
-      <p className="text-sm text-muted">{a.read_mins} min read · {new Date(a.published_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</p>
-      <div className="grid gap-4 text-[17px] leading-relaxed whitespace-pre-wrap">{a.body || "Full guide coming soon."}</div>
+      <p className="text-sm text-muted">{a.body ? `${a.read_mins} min read · ` : ""}{new Date(a.published_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</p>
+      {a.body && <div className="grid gap-4 text-[17px] leading-relaxed whitespace-pre-wrap">{a.body}</div>}
       <Link href="/counselling/josaa" className="btn-sun justify-self-start mt-4">Talk to a counsellor</Link>
     </article>
   );

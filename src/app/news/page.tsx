@@ -14,7 +14,7 @@ const TAGS: Record<string, [string, string]> = {
 export default async function NewsPage(props: { searchParams: Promise<{ tag?: string }> }) {
   const searchParams = await props.searchParams;
   const tag = searchParams.tag ?? "All";
-  let q = (await createClient()).from("articles").select("slug, tag, title, summary, read_mins, published_at").eq("published", true).order("published_at", { ascending: false });
+  let q = (await createClient()).from("articles").select("slug, tag, title, summary, body, read_mins, published_at").eq("published", true).order("published_at", { ascending: false });
   if (tag !== "All") q = q.eq("tag", tag);
   const { data: articles } = await q;
   const [feat, ...rest] = articles ?? [];
@@ -34,7 +34,7 @@ export default async function NewsPage(props: { searchParams: Promise<{ tag?: st
                 <span className="tag bg-sun text-white justify-self-start">Featured · {feat.tag}</span>
                 <h2 className="text-[clamp(24px,2.6vw,32px)] text-white">{feat.title}</h2>
                 <p className="text-[#b8c2e0]">{feat.summary}</p>
-                <p className="text-sm text-[#b8c2e0]">{feat.read_mins} min read</p>
+                {feat.body && <p className="text-sm text-[#b8c2e0]">{feat.read_mins} min read</p>}
               </div>
               <span className="flex-[0_1_200px] aspect-[4/3] rounded-[18px] grid place-items-center font-display font-extrabold text-4xl" style={{ background: TAGS[feat.tag]?.[0] ?? "#2b59ff" }}>{feat.tag}</span>
             </Link>
@@ -42,10 +42,10 @@ export default async function NewsPage(props: { searchParams: Promise<{ tag?: st
           <div className="grid gap-3.5 grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))]">
             {rest.map((a) => (
               <Link key={a.slug} href={`/news/${a.slug}`} className="a-up lift grid gap-2.5 p-5 rounded-[20px] border-[1.5px] border-line bg-white">
-                <span className="flex justify-between items-center"><span className="tag" style={{ background: TAGS[a.tag]?.[1] }}>{a.tag}</span><span className="text-[13px] text-muted">{a.read_mins} min read</span></span>
+                <span className="flex justify-between items-center"><span className="tag" style={{ background: TAGS[a.tag]?.[1] }}>{a.tag}</span>{a.body && <span className="text-[13px] text-muted">{a.read_mins} min read</span>}</span>
                 <b className="font-display font-extrabold text-lg leading-snug">{a.title}</b>
                 <span className="text-[15px] text-muted">{a.summary}</span>
-                <span className="text-sm font-bold text-cobalt">Read guide →</span>
+                <span className="text-sm font-bold text-cobalt">Read update</span>
               </Link>
             ))}
           </div>

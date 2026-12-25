@@ -28,6 +28,7 @@ export function LoginFlow() {
     setBusy(true);
     const { error } = await supabase.auth.signInWithOtp({ phone: e164 });
     setBusy(false);
+    if (error?.code === "phone_provider_disabled") { setError("Mobile login is opening soon. Until then, leave your number on the Help page and we'll call you."); return; }
     if (error) { setError(error.status === 429 ? "Too many codes requested. Wait a few minutes and try again." : "Could not send the code. Check the number and try again."); return; }
     setStep(2); setWait(30);
   }

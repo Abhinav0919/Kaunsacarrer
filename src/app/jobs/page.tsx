@@ -31,7 +31,7 @@ export default async function JobsPage(props: { searchParams: Promise<{ q?: stri
     <>
       <PageHero bg="#e8f0ff" ink="#3f4b6b" crumb="Jobs board" title="Internships and first jobs, picked for students" padBottom
         intro="Remote internships, part-time roles and fresher jobs. Apply in one tap with your KaunsaCareer profile."
-        art={<><BriefcaseArt /><Floating className="a-bob top-0 -left-1.5">{applied.size} applied</Floating></>} />
+        art={<><BriefcaseArt />{applied.size > 0 && <Floating className="a-bob top-0 -left-1.5">{applied.size} applied</Floating>}</>} />
 
       <section className="px-4 sm:px-8 lg:px-12">
         <form className="a-up a-d2 card max-w-[1100px] mx-auto -mt-14 relative z-10 p-4 flex flex-wrap gap-2.5 items-center">
@@ -51,7 +51,7 @@ export default async function JobsPage(props: { searchParams: Promise<{ q?: stri
       <section className="px-4 sm:px-8 lg:px-12 py-8 pb-20">
         <div className="max-w-[1100px] mx-auto flex flex-wrap gap-6 items-start">
           <div className="flex-[1_1_360px] grid gap-2.5">
-            <p className="font-semibold">{jobs?.length ?? 0} roles</p>
+            {!!jobs?.length && <p className="font-semibold">{jobs.length} {jobs.length === 1 ? "role" : "roles"}</p>}
             {jobs?.map((j) => (
               <Link key={j.id} href={qs({ job: String(j.id) })} className={cx("a-up lift flex gap-3.5 p-4 rounded-[18px] border-2", cur?.id === j.id ? "border-ink bg-[#fffdf3]" : "border-line bg-white")}>
                 <span className="grid place-items-center flex-none w-12 h-12 rounded-[14px] bg-[#c28a00] text-white font-display font-extrabold">{j.company.slice(0, 2).toUpperCase()}</span>
@@ -59,7 +59,7 @@ export default async function JobsPage(props: { searchParams: Promise<{ q?: stri
                   <span className="flex flex-wrap gap-1.5"><span className="tag bg-butter">{j.type}</span>{j.pay && <span className="tag bg-soft font-semibold">{j.pay}</span>}<span className="tag bg-mint text-[#0d5c36]">{applied.has(j.id) ? "Applied" : "Open"}</span></span></span>
               </Link>
             ))}
-            {jobs?.length === 0 && <p className="p-4 rounded-2xl bg-soft">No roles match. Try another word or turn off Remote only.</p>}
+            {jobs?.length === 0 && <p className="p-4 rounded-2xl bg-soft">{q || remote || type !== "All" ? "No roles match. Try another word or turn off Remote only." : "No open roles right now. New internships and fresher jobs are posted here."}</p>}
           </div>
 
           {cur && (

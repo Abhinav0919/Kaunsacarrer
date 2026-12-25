@@ -51,7 +51,7 @@ export function Journey() {
         <div className="px-4 pt-8 sm:px-10 sm:pt-12"><div className="mx-auto flex max-w-[1240px] flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div className="grid gap-2">
             <h2 id="journey-h" className="text-[clamp(30px,3.6vw,46px)] font-extrabold">From your rank to the college gate</h2>
-            <p className="text-[17px] text-slate">What happens after you book JoSAA counselling. Scroll to walk. Sample student.</p>
+            <p className="text-[17px] text-slate">What happens after you book JoSAA counselling. Scroll to walk with an example student.</p>
           </div>
           <Link href="/counselling/josaa" className="btn-dark">See the JoSAA plan</Link>
         </div></div>

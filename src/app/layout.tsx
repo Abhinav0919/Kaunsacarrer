@@ -11,7 +11,9 @@ const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
 export const metadata: Metadata = {
   title: { default: "KaunsaCareer: find the college that fits your rank", template: "%s · KaunsaCareer" },
   description: "Trending degrees, colleges and courses, JEE Main college predictor, and expert JoSAA, CSAB, AKTU and NEET counselling at one fixed price.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://kaunsacarrer.vercel.app"),
+  openGraph: { siteName: "KaunsaCareer", type: "website", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#2563eb" };

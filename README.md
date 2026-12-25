@@ -1,72 +1,73 @@
-KaunsaCareer 🎓
+# KaunsaCareer
 
+KaunsaCareer helps Indian students find colleges that fit their JEE Main rank, using JoSAA and UPTAC 2025 closing ranks. It also has a college finder, an exam guide, counselling plans, student groups and a jobs board.
 
+**Live site:** https://kaunsacarrer.vercel.app
 
+![Home page with the rank predictor](docs/screenshots/home.png)
 
+## Features
 
-KaunsaCareer is an all-in-one career guidance, college prediction, and counselling platform built specifically for Indian students. From predicting engineering admissions to exploring management degrees and landing entry-level jobs, KaunsaCareer simplifies higher education and early-career decisions.
+- **College predictor:** enter a rank and see which branches are safe, likely or a reach in JoSAA (NITs, IIITs, GFTIs) and UPTAC (AKTU and other Uttar Pradesh colleges).
+- **College finder:** search, filter and compare up to three colleges, including MBA and PGDM.
+- **Degrees and exams:** what each degree leads to, and when each entrance exam usually happens.
+- **Counselling plans:** JoSAA, CSAB, AKTU / UPTAC and NEET UG, paid through Razorpay.
+- **Student groups, jobs and news:** group posts, internships and fresher jobs, and admission updates.
+- **Admin panel:** bookings, call-back requests, prices, jobs, news and team roles.
 
-📸 Screenshots
+| | |
+|---|---|
+| ![Counselling journey](docs/screenshots/counselling-journey.png) | ![College types](docs/screenshots/college-types.png) |
+| ![Predictor results](docs/screenshots/predictor.png) | ![Student groups](docs/screenshots/student-groups.png) |
 
-<img width="1920" height="1080" alt="Screenshot (16)" src="https://github.com/user-attachments/assets/5f4480cb-f7f1-4ec2-a487-318719685a02" />
-<img width="1920" height="1080" alt="Screenshot (19)" src="https://github.com/user-attachments/assets/5c5100c1-9ae2-449d-bfe2-c45fcfc36f82" />
-<img width="1920" height="1080" alt="Screenshot (20)" src="https://github.com/user-attachments/assets/e6a53ce9-2741-4c5e-b9ba-4f6191561edc" />
-<img width="1920" height="1080" alt="Screenshot (17)" src="https://github.com/user-attachments/assets/24588186-f850-41f4-b679-22947daba6a1" />
+## Tech stack
 
+- Next.js 16, React 19 and TypeScript
+- Tailwind CSS
+- Supabase (PostgreSQL, phone login, row-level security)
+- Razorpay for payments
+- Hosted on Vercel
 
+## Run it locally
 
+You need Node.js 20.9 or newer and a Supabase project.
 
-
-
-
-
-✨ Key Features
-
-• JEE Main College Predictor: Accurate rank-based college and branch predictions for JoSAA and UPTAC / AKTU counselling rounds.
-• Comprehensive College Finder: Search, filter, and compare institutions across India, including dedicated tracks for MBA / PGDM programs.
-• Trending Degrees Explorer: Curated insights into high-growth academic paths, emerging specializations, and future career prospects.
-• 1-on-1 Paid Counselling: Personalized admission support and choice-filling guidance for JoSAA, CSAB, AKTU, and NEET aspirants.
-• Student Communities: Peer-to-peer discussion forums where students share exam strategies, college reviews, and admission updates.
-• Jobs & Internships Board: Dedicated listings to help students and fresh graduates transition from campus to career.
-
-🛠️ Tech Stack
-
-• Frontend & Framework: Next.js (React)
-• Backend & Database: Supabase (PostgreSQL, Authentication, Real-time, Storage)
-• Styling: Tailwind CSS (update if using another styling library)
-
-🚀 Getting Started
-
-
-Prerequisites
-
-• Node.js (v18 or higher)
-• npm, yarn, or pnpm
-• A Supabase account and project
-
-Installation
-
-1. Clone the repository:bash
+```bash
 git clone https://github.com/Abhinav0919/Kaunsacarrer.git
 cd Kaunsacarrer
-Use code with caution.
-2. Install dependencies:bash
 npm install
-Use code with caution.
-3. Set up environment variables:
-Create a .env.local file in the root directory and add your Supabase credentials:env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-Use code with caution.
-4. Run the development server:bash
+```
+
+Create `.env.local` in the project folder:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+NEXT_PUBLIC_RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_WHATSAPP_NUMBER=
+NEXT_PUBLIC_SUPPORT_EMAIL=
+```
+
+Only names that start with `NEXT_PUBLIC_` reach the browser. Never add that prefix to a secret key, and never commit `.env.local`.
+
+In the Supabase SQL editor, run the files in `supabase/migrations` in number order, then `supabase/seed.sql` and `supabase/seed-cutoffs-2025.sql`. Then start the site:
+
+```bash
 npm run dev
-Use code with caution.
-Open http://localhost:3000 in your browser to view the application.
+```
 
-🤝 Contributing
+Open http://localhost:3000.
 
-Contributions, issues, and feature requests are welcome. Feel free to fork the repository and submit a pull request.
+## About the data
 
-📄 License
+Closing ranks are from JoSAA 2025 round 6 and public copies of the UPTAC 2025 report. Cut-offs change every year, so predictions are estimates, not guarantees of admission.
 
-This project is licensed under the MIT License.
+## License
+
+MIT
